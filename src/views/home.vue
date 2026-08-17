@@ -1,5 +1,5 @@
 <template>
-    <main>
+    <div>
         <h1>{{ title }}</h1>
         <p class="title">欢迎来到 {{ title }}</p>
         <div class="clock">
@@ -8,10 +8,7 @@
             <div class="second" ref="secondRef"></div>
         </div>
         <div class="time">现在是：{{ currentTime }}</div> <!-- 当前时间 -->
-    </main>
-    <footer>
-        <p>网站创建时间：{{ createWebTime }}</p>
-    </footer>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -22,8 +19,6 @@ const minuteRef = ref<HTMLElement | null>(null)
 const secondRef = ref<HTMLElement | null>(null)
 
 const title = ref<string>('BugLife');
-const data = 1786782935098;//当前网站首次创建的时间
-const createWebTime = new Date(data).toLocaleString();
 
 const [initialTime] = getCurrentTime();
 let currentTime = ref<string>(initialTime as string);
@@ -103,14 +98,6 @@ h1 {
     color: rgb(80, 80, 80);
 }
 
-main {
-    margin: 20px auto;
-    width: 100%;
-    border: 2px solid #e9ecef;
-    border-radius: 12px;
-    padding: 20px;
-    height: calc(100vh - 150px);
-}
 
 .clock {
     position: relative;

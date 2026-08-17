@@ -5,14 +5,23 @@
     <h2>📱 我的应用</h2>
     <div class="nav-links">
       <RouterLink to="/">首页</RouterLink>
-      <RouterLink to="/TodoList">待办清单</RouterLink>
-      <RouterLink to="/TomatoClock">番茄时钟</RouterLink>
+      <RouterLink to="/abilities">能力展示</RouterLink>
     </div>
   </nav>
   <main>
     <RouterView />
   </main>
+  <footer>
+    <p>网站创建时间：{{ createWebTime }}</p>
+  </footer>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const data = 1786782935098;//当前网站首次创建的时间
+const createWebTime = ref(new Date(data).toLocaleString());
+</script>
 
 <style scoped>
 * {
@@ -32,12 +41,13 @@ nav {
   padding: 10px 20px;
   gap: 12px;
 }
-nav a{
+
+nav a {
   color: #333;
   font-size: 16px;
   padding: 3px 10px;
   border-radius: 8px;
-  transition:all .3s ease;
+  transition: all .3s ease;
   position: relative;
 }
 
@@ -62,7 +72,16 @@ nav a.router-link-exact-active {
 }
 
 nav a.router-link-exact-active::after {
-  width: 60%;  /* 横条宽度为链接宽度的 60% */
+  width: 60%;
+  /* 横条宽度为链接宽度的 60% */
 }
 
+main {
+    margin: 20px auto;
+    width: 100%;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    height: calc(100vh - 150px);
+}
 </style>
