@@ -1,24 +1,20 @@
-<script setup lang="ts"></script>
-
 <template>
-  <nav>
-    <h2>📱 我的应用</h2>
-    <div class="nav-links">
-      <RouterLink to="/">首页</RouterLink>
-      <RouterLink to="/abilities">能力展示</RouterLink>
-    </div>
-  </nav>
-  <main>
-    <RouterView />
-  </main>
-  <footer>
-    <p>网站创建时间：{{ createWebTime as string }}</p>
-  </footer>
+    <nav>
+      <h2>📱 我的应用</h2>
+      <div class="nav-links">
+        <RouterLink to="/">首页</RouterLink>
+        <RouterLink to="/abilities">能力展示</RouterLink>
+      </div>
+    </nav>
+    <main>
+      <RouterView />
+    </main>
+    <footer>
+      <p>网站创建时间：{{ createWebTime }}</p>
+    </footer>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
 const data = 1786782935098;//当前网站首次创建的时间
 const createWebTime = new Date(data).toLocaleString();
 </script>
@@ -51,6 +47,10 @@ nav a {
   position: relative;
 }
 
+nav a:hover {
+  color: #ff6b35;
+  opacity: 0.6;
+}
 
 nav a::after {
   content: '';
@@ -67,26 +67,27 @@ nav a::after {
 
 /* 路由激活样式 */
 /* 当前页面精确匹配时显示横条 */
-nav a.router-link-exact-active {
+nav a.router-link-active {
   color: orangered;
 }
 
-nav a.router-link-exact-active::after {
-  width: 60%;
+nav a.router-link-active::after {
+  width: 80%;
   /* 横条宽度为链接宽度的 60% */
 }
 
 main {
-    margin: 20px auto;
-    border: 2px solid #e9ecef;
-    border-radius: 12px;
-    padding: 20px;
-    min-height: calc(100vh - 190px);
+  margin: 20px auto;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 20px;
+  height: 770px;
 }
-footer{
-    text-align: center;
-    font-size: 14px;
-    color: rgb(80, 80, 80);
-    margin-top: 20px;
+
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: rgb(80, 80, 80);
+  margin-top: auto;
 }
 </style>

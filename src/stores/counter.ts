@@ -1,3 +1,5 @@
+// pinia 全局状态管理
+
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
