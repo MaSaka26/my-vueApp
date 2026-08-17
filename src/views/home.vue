@@ -1,7 +1,7 @@
 <template>
     <main>
-        <h1>BugLife</h1>
-        <p class="title">欢迎来到 BugLife</p>
+        <h1>{{ title }}</h1>
+        <p class="title">欢迎来到 {{ title }}</p>
         <div class="clock">
             <div class="hour" ref="hourRef"></div>
             <div class="minute" ref="minuteRef"></div>
@@ -21,9 +21,13 @@ const hourRef = ref<HTMLElement | null>(null)
 const minuteRef = ref<HTMLElement | null>(null)
 const secondRef = ref<HTMLElement | null>(null)
 
+const title = ref<string>('BugLife');
 const data = 1786782935098;//当前网站首次创建的时间
 const createWebTime = new Date(data).toLocaleString();
-let currentTime = ref<string>('');
+
+const [initialTime] = getCurrentTime();
+let currentTime = ref<string>(initialTime as string);
+
 let timer: number | null = null;
 
 
@@ -100,11 +104,12 @@ h1 {
 }
 
 main {
-    margin: 20px 0;
+    margin: 20px auto;
     width: 100%;
     border: 2px solid #e9ecef;
     border-radius: 12px;
     padding: 20px;
+    height: calc(100vh - 150px);
 }
 
 .clock {
@@ -156,5 +161,11 @@ main {
 .hour,
 .minute {
     transition: transform 0.3s ease;
+}
+footer{
+    text-align: center;
+    font-size: 14px;
+    color: rgb(80, 80, 80);
+    margin-top: 20px;
 }
 </style>
