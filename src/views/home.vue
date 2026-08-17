@@ -149,10 +149,4 @@ h1 {
 .minute {
     transition: transform 0.3s ease;
 }
-footer{
-    text-align: center;
-    font-size: 14px;
-    color: rgb(80, 80, 80);
-    margin-top: 20px;
-}
 </style>

@@ -12,15 +12,15 @@
     <RouterView />
   </main>
   <footer>
-    <p>网站创建时间：{{ createWebTime }}</p>
+    <p>网站创建时间：{{ createWebTime as string }}</p>
   </footer>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from 'vue'
 
 const data = 1786782935098;//当前网站首次创建的时间
-const createWebTime = ref(new Date(data).toLocaleString());
+const createWebTime = new Date(data).toLocaleString();
 </script>
 
 <style scoped>
@@ -78,10 +78,15 @@ nav a.router-link-exact-active::after {
 
 main {
     margin: 20px auto;
-    width: 100%;
     border: 2px solid #e9ecef;
     border-radius: 12px;
     padding: 20px;
-    height: calc(100vh - 150px);
+    min-height: calc(100vh - 190px);
+}
+footer{
+    text-align: center;
+    font-size: 14px;
+    color: rgb(80, 80, 80);
+    margin-top: 20px;
 }
 </style>
