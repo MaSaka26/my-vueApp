@@ -71,6 +71,8 @@ h2 {
 
 .abilities-list-container {
   width: 200px;
+  border-right:1px solid #e9ecef;
+  height: 700px;
 }
 
 .abilities-show {

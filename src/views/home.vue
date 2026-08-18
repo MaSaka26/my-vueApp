@@ -145,6 +145,7 @@ h1 {
     text-align: center;
     font-size: 18px;
 }
+
 .hour,
 .minute {
     transition: transform 0.3s ease;
